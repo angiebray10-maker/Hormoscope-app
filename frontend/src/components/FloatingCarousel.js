@@ -646,10 +646,14 @@ function QuickLogSheet({ token, onClose, onSaved, mode = 'full', date }) {
 }
 
 export default function FloatingCarousel({ token, onLogged, date }) {
-  // v58: optional date prop for the Journal day view. Home mounts this
-  // with no date prop and keeps the exact "Log today" behavior.
-  // Quick log is a static row of five large buttons (launch fixes): no
-  // orbit, no motion, nothing to chase with a thumb.
+  // v69 (Angelita, Nov 27, 2026): logging a day was confusing.
+  // Five icons, each opening a different slice of the same sheet,
+  // made her guess which one to tap. There is ONE button now:
+  // "How do you feel today?" opens the whole sheet at once
+  // (mood faces and feelings first, then symptoms, cravings,
+  // collection, energy, sleep and supplements), and every tap
+  // inside still saves to the day the moment she taps it.
+  // Quick log is a single obvious button: one tap, one sheet.
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetMode, setSheetMode] = useState('full'); // 'full' | 'emotions'
   const [justLogged, setJustLogged] = useState(false);
@@ -657,29 +661,20 @@ export default function FloatingCarousel({ token, onLogged, date }) {
 
   return (
     <div className="mb-6" data-testid="floating-carousel">
-      <p className="text-white text-sm mb-3 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
-        {date && date !== todayISO() ? 'Log this day' : 'Log today'}
+      <button
+        type="button"
+        data-testid="quick-log-open"
+        className="w-full py-4 rounded-2xl border text-white text-base font-medium active:scale-[0.98] transition-transform flex items-center justify-center gap-2"
+        style={{ background: 'rgba(255,79,154,0.12)', border: '1.5px solid #FF4F9A', fontFamily: 'Poppins, sans-serif' }}
+        onClick={() => { setSheetMode('full'); setSheetOpen(true); }}
+        aria-label={date && date !== todayISO() ? 'Log this day: how do you feel?' : 'Log today: how do you feel?'}
+      >
+        <Heart className="w-5 h-5" style={{ color: '#FF4F9A' }} fill="#FF4F9A" />
+        {date && date !== todayISO() ? 'Log this day: how do you feel?' : 'Log today: how do you feel?'}
+      </button>
+      <p className="text-center text-[#CFC3CC] text-xs mt-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
+        Mood, feelings, symptoms, energy, sleep, all in one place. Every tap saves.
       </p>
-      <div className="grid grid-cols-5 gap-2" data-testid="quick-log-row">
-        {CATEGORIES.map((cat) => {
-          const { Icon } = cat;
-          return (
-            <button
-              key={cat.id}
-              data-testid={`quick-log-${cat.id}`}
-              className="flex flex-col items-center gap-1.5 py-3 rounded-2xl border border-white/10 active:scale-95 transition-transform"
-              style={{ background: 'rgba(255,255,255,0.05)', minHeight: 76 }}
-              onClick={() => { setSheetMode(cat.id === 'mood' ? 'emotions' : 'full'); setSheetOpen(true); }}
-              aria-label={`Log ${cat.label}`}
-            >
-              <span className="w-11 h-11 rounded-full flex items-center justify-center" style={{ background: `${cat.color}33`, border: `1.5px solid ${cat.color}` }}>
-                <Icon className="w-5 h-5" style={{ color: '#fff' }} />
-              </span>
-              <span className="text-[11px] font-medium text-white" style={{ fontFamily: 'Poppins, sans-serif' }}>{cat.label}</span>
-            </button>
-          );
-        })}
-      </div>
       {justLogged && (
         <p className="text-center text-sm mt-3" style={{ fontFamily: 'Poppins, sans-serif', color: '#7FD9A8' }} role="status">✓ {date && date !== todayISO() ? 'Saved to this day' : 'Saved to today'}</p>
       )}

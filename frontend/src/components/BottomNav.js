@@ -1,13 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Home, User } from 'lucide-react';
+import { Home, Gift, User } from 'lucide-react';
 
 // v64 (Angelita, Nov 4, 2026): TWO tabs only. The main tab holds
 // Home, Journal and Attunement stacked in one scroll; the second
 // tab is Profile, with her picture, notification settings, the
 // legal and privacy pages, the app map, sign out and deletion.
+// v69 (Angelita, Nov 27, 2026): a THIRD tab, Gifts, joins them:
+// her wishlist and the Gift Catalog, on their own tab.
 const navItems = [
   { path: '/', icon: Home, label: 'Home' },
+  { path: '/gifts', icon: Gift, label: 'Gifts' },
   { path: '/profile', icon: User, label: 'Profile' },
 ];
 

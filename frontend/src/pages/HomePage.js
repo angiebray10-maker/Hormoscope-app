@@ -10,16 +10,10 @@ import logger from '../utils/logger';
 import { phaseTint, phaseOther } from '../lib/phases';
 import { dailyAffirmation } from '../lib/affirmations';
 
-// Home bottom phase legend (v57, Angelita, Oct 31, 2026): each
-// entry shows the peach wearing that phase's tint, the pair dots,
-// and her own words for the pair. Colors all come from
-// PHASE_PAIRS / phaseTint, never restated here.
-const PHASE_LEGEND = [
-  { id: 'menstrual', words: 'Red', name: 'Menstrual' },
-  { id: 'follicular', words: 'Blue', name: 'Follicular' },
-  { id: 'ovulatory', words: 'Green', name: 'Ovulation' },
-  { id: 'luteal', words: 'Purple', name: 'Luteal' },
-];
+// Home bottom phase legend (v57, Angelita, Oct 31, 2026) MOVED
+// to Profile in v69 (Angelita, Nov 27, 2026): the color things
+// come off the front page and live in the back menu instead.
+// The data lives with the section now, in ProfilePage.
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -773,34 +767,6 @@ export default function HomePage({ embedded = false } = {}) {
       <div className="text-center mt-10 px-4" data-testid="home-daily-affirmation">
         <p className="text-[#B4B0C8] text-[10px] tracking-widest uppercase mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>Today&apos;s affirmation</p>
         <p className="text-[#F7F4FA] text-[15px] italic leading-relaxed" style={{ fontFamily: 'Poppins, sans-serif' }}>&ldquo;{dailyAffirmation()}&rdquo;</p>
-      </div>
-
-      {/* Phase color legend (v57): small and tidy at the bottom,
-          each phase shown as the peach wearing its tint, with the
-          pair dots and her words for the colors. */}
-      <div className="mt-8 px-2" data-testid="home-phase-legend">
-        <p className="text-[#B4B0C8] text-[10px] tracking-widest uppercase mb-3 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>Your phase colors</p>
-        <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-sm mx-auto">
-          {PHASE_LEGEND.map((row) => {
-            return (
-              <div key={row.id} className="flex items-center gap-2">
-                <span className="relative inline-block shrink-0" style={{ width: 36, height: 36 }}>
-                  <img src="/images/peach-mini.png" alt="" style={{ width: 36, height: 36, objectFit: 'contain', display: 'block' }} />
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute', inset: 0, backgroundColor: phaseTint(row.id), mixBlendMode: 'color', opacity: 0.8, pointerEvents: 'none',
-                      WebkitMaskImage: 'url(/images/peach-mini.png)', maskImage: 'url(/images/peach-mini.png)',
-                      WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
-                    }}
-                  />
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: phaseTint(row.id) }} />
-                <span className="text-[13px] text-[#CFC8DC]" style={{ fontFamily: 'Poppins, sans-serif' }}>{row.words}: {row.name}</span>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
       {/* v50: our logo rests at the very bottom of Home. */}

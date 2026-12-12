@@ -236,11 +236,18 @@ h1, h2, h3, .heading {
 /* The full wording inside the peach (Oct 31, 2026): "You are
    on" over "day N", stacked and centered low in the peach body,
    clear of the sunglasses, white Poppins with the same strong
-   shadow the bare number used so it reads over the art. */
+   shadow the bare number used so it reads over the art.
+   Nov 27, 2026 (Angelita, v68 phone check): the DAY text was
+   far too big, covering the peach. The peach itself stays 210px
+   and the glow and pulse are untouched; only the words shrink
+   (day 36px to 21px, "You are on" 15px to 12px) and sit a touch
+   lower, so the peach art breathes and the words read as a
+   quiet label, not a headline. clamp() keeps them inside the
+   peach on the narrowest phones. */
 .day-peach-words {
   position: absolute;
   left: 50%;
-  top: 71%;
+  top: 73%;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
@@ -253,12 +260,12 @@ h1, h2, h3, .heading {
   pointer-events: none;
 }
 .day-peach-words-top {
-  font-size: 15px;
+  font-size: clamp(10px, 3.2vw, 12px);
   font-weight: 500;
   letter-spacing: 0.04em;
 }
 .day-peach-words-day {
-  font-size: 36px;
+  font-size: clamp(18px, 5.6vw, 21px);
   font-weight: 600;
 }
 
@@ -844,6 +851,23 @@ html.hs-orb-off .hs-orb-pulse { animation: none !important; }
   opacity: 0.14;
 }
 @media (prefers-reduced-motion: reduce) { .hs-orb-pulse { animation: none !important; } }
+
+/* v69 polish (Nov 27, 2026): fit and finish only, no new
+   features. No grey tap flash on buttons and links; a clear
+   keyboard-focus ring so tabbing never hides where you are; and
+   cards settle in with one soft rise instead of popping in.
+   Transform and opacity only, and everything stops under
+   reduced-motion, so the WebView stays smooth. */
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #FF4F9A; outline-offset: 2px; border-radius: 6px; }
+@keyframes hsCardRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card, .glass-card, .bento-card { animation: hsCardRise 0.45s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .glass-card, .bento-card { animation: none !important; }
+}
 
 /* Tiny peaches (Angelita, Oct 28, 2026): the flowers are OUT. A few
    tiny copies of the app peach (the sunglasses peach, identical art,

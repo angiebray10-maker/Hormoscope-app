@@ -8,7 +8,6 @@ import { ChevronRight, ChevronLeft, ChevronDown, Heart, BookOpen, Lock, Shield }
 import axios from 'axios';
 import logger from '../utils/logger';
 import { BRAND, HEADING_FONT, BODY_FONT } from '../lib/phases';
-import { BACKDROP_OVERLAY, ONBOARDING_BG } from '../lib/backdrops';
 import { ensureSignupNotifications } from '../utils/notifications';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -25,7 +24,12 @@ const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 // logging teaches the app, exactly as the period step tells her.
 // Completing onboarding also sets her twice-a-week 9 AM reminders
 // (Angelita, Nov 4, 2026): the system asks permission once, here.
-const STEP_BG = { 1: ONBOARDING_BG, 2: ONBOARDING_BG };
+// v69 (Angelita, Nov 27, 2026, from her Nov 14 phone check):
+// the Warhol peach backdrop is OUT. Onboarding now wears the
+// same faded blue blueprint wallpaper as the rest of the app:
+// the root is transparent and the app's fixed faded wallpaper
+// shows through, exactly like the front page. Nothing else
+// changes here: two steps, same questions, same privacy line.
 
 const WHAT_IT_DOES = [
   { icon: BookOpen, text: 'Your Daily Read, written for your exact cycle day' },
@@ -110,11 +114,7 @@ export default function OnboardingPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden" style={{ background: BRAND.bg, fontFamily: BODY_FONT }}>
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true" data-testid="onboarding-bg">
-        <img key={step} src={STEP_BG[step]} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0" style={{ background: BACKDROP_OVERLAY }} />
-      </div>
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden" style={{ background: 'transparent', fontFamily: BODY_FONT }}>
       <div className="w-full max-w-md relative">
         <div className="flex items-center justify-center gap-2 mb-8" aria-label={`Step ${step} of ${totalSteps}`}>
           {[1, 2].map((s) => (
@@ -126,8 +126,12 @@ export default function OnboardingPage() {
           {step === 1 && (
             <div className="space-y-6" data-testid="onboarding-welcome-step">
               <div className="text-center">
-                <div className="mx-auto mb-5 w-24 h-24 rounded-full overflow-hidden flex items-center justify-center" style={{ background: '#000', border: '1px solid rgba(255,79,154,0.5)' }} data-testid="onboarding-logo">
-                  <img src="/images/logo-thumbnail.png" alt="HORMOscope" className="w-full h-full object-contain" style={{ padding: 10 }} />
+                {/* v69 (Angelita, Nov 27, 2026): the peach was too
+                    big at 96px and crowded the welcome card. It is
+                    64px now, same art, same ring, and the card
+                    breathes. */}
+                <div className="mx-auto mb-5 w-16 h-16 rounded-full overflow-hidden flex items-center justify-center" style={{ background: '#000', border: '1px solid rgba(255,79,154,0.5)' }} data-testid="onboarding-logo">
+                  <img src="/images/logo-thumbnail.png" alt="HORMOscope" className="w-full h-full object-contain" style={{ padding: 8 }} />
                 </div>
                 <h1 className="text-[28px] leading-tight font-semibold" data-testid="onboarding-welcome"
                   style={{ fontFamily: BODY_FONT, color: 'rgba(255,79,154,0.12)', WebkitTextStroke: '1.4px #FF4F9A', textShadow: '0 0 18px rgba(255,79,154,0.45)' }}>

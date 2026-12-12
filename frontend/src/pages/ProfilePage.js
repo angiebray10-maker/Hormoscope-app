@@ -9,6 +9,47 @@ import axios from 'axios';
 import logger from '../utils/logger';
 import TabFooter from '../components/TabFooter';
 import { loadNotifPrefs, saveNotifPrefs, applyNotificationSchedule, DEFAULT_NOTIF_PREFS, WEEKDAY_LABELS } from '../utils/notifications';
+import { phaseTint } from '../lib/phases';
+
+// Your phase colors (moved here from Home in v69, Angelita,
+// Nov 27, 2026): the color things live in the back menu now,
+// not on the front page. Each phase shown as the peach wearing
+// its tint, with the pair dot and her own words for the color.
+// Colors all come from PHASE_PAIRS / phaseTint, never restated.
+const PHASE_LEGEND = [
+  { id: 'menstrual', words: 'Red', name: 'Menstrual' },
+  { id: 'follicular', words: 'Blue', name: 'Follicular' },
+  { id: 'ovulatory', words: 'Green', name: 'Ovulation' },
+  { id: 'luteal', words: 'Purple', name: 'Luteal' },
+];
+
+function PhaseColorsSection() {
+  return (
+    <div className="glass-card p-6 mb-6" data-testid="profile-phase-legend">
+      <p className="text-[#B4B0C8] text-[10px] tracking-widest uppercase mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>Your phase colors</p>
+      <p className="text-[#CFC3CC] text-xs mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>The color your peach wears in each phase.</p>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
+        {PHASE_LEGEND.map((row) => (
+          <div key={row.id} className="flex items-center gap-2">
+            <span className="relative inline-block shrink-0" style={{ width: 36, height: 36 }}>
+              <img src="/images/peach-mini.png" alt="" style={{ width: 36, height: 36, objectFit: 'contain', display: 'block' }} />
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute', inset: 0, backgroundColor: phaseTint(row.id), mixBlendMode: 'color', opacity: 0.8, pointerEvents: 'none',
+                  WebkitMaskImage: 'url(/images/peach-mini.png)', maskImage: 'url(/images/peach-mini.png)',
+                  WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskPosition: 'center', maskPosition: 'center',
+                }}
+              />
+            </span>
+            <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: phaseTint(row.id) }} />
+            <span className="text-[13px] text-[#CFC8DC]" style={{ fontFamily: 'Poppins, sans-serif' }}>{row.words}: {row.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 const APP_URL = process.env.REACT_APP_BACKEND_URL?.replace('/api', '') || window.location.origin;
@@ -418,6 +459,9 @@ export default function ProfilePage() {
       <MyDetailsSection user={user} token={token} updateUser={updateUser} />
 
       <NotificationsSection />
+
+      {/* Your phase colors live here in the back menu now (v69). */}
+      <PhaseColorsSection />
 
       {/* Logout: legacy email accounts only (v61). An anonymous
           user has no sign-in to return to, so a Sign Out button

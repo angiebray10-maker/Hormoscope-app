@@ -14,6 +14,7 @@ import FallingFlowers from './components/FallingFlowers';
 import AuthPage from './pages/AuthPage';
 import OnboardingPage from './pages/OnboardingPage';
 import MainTabPage from './pages/MainTabPage';
+import GiftsPage from './pages/GiftsPage';
 import ProfilePage from './pages/ProfilePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
@@ -90,7 +91,7 @@ const AppContent = () => {
     let removed = false;
     CapacitorApp.addListener('backButton', ({ canGoBack }) => {
       const path = pathnameRef.current;
-      const ROOT_ROUTES = ['/', '/journal', '/attunement', '/profile', '/auth'];
+      const ROOT_ROUTES = ['/', '/journal', '/gifts', '/attunement', '/profile', '/auth'];
       if (!ROOT_ROUTES.includes(path)) {
         if (canGoBack) navigate(-1);
         else navigate('/');
@@ -149,9 +150,16 @@ const AppContent = () => {
         } />
         {/* v64 (Angelita, Nov 4, 2026): TWO tabs only. Home, Journal
             and Attunement live stacked on the one main tab; Profile
-            is the second tab. Old deep links land on the main tab. */}
+            is the second tab. Old deep links land on the main tab.
+            v69 (Angelita, Nov 27, 2026): a third tab, Gifts, holds
+            the wishlist and Gift Catalog on their own. */}
         <Route path="/calendar" element={<Navigate to="/" replace />} />
         <Route path="/journal" element={<Navigate to="/" replace />} />
+        <Route path="/gifts" element={
+          <ProtectedRoute>
+            <GiftsPage />
+          </ProtectedRoute>
+        } />
         <Route path="/profile" element={
           <ProtectedRoute>
             <ProfilePage />

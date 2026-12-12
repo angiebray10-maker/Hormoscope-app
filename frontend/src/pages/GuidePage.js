@@ -5,9 +5,9 @@ import BackButton from '../components/BackButton';
 // Instructional Guide — the one home for how to use HORMOscope, living on
 // the Profile tab next to the Founder's Note (Angelita, Oct 17; rewritten
 // shorter and plainer Oct 31, 2026, to match the app as it now stands:
-// four tabs, read-only Home, all logging in Journal, Attunement holding
-// partner sync and the Gift Catalog, Profile holding account
-// settings only).
+// three tabs, read-only Home, all logging in Journal, Attunement holding
+// partner sync, Gifts holding the wishlist and Gift Catalog, Profile
+// holding account settings and your phase colors).
 export default function GuidePage() {
   return (
     <div className="min-h-screen pb-32 lg:pl-80" style={{ background: '#0B0B1E' }} data-testid="guide-page">
@@ -24,7 +24,7 @@ export default function GuidePage() {
         <div className="space-y-10 text-[#d4d4e0] text-sm sm:text-base leading-relaxed" data-testid="guide-body">
           <section data-testid="guide-overview">
             <h2 className="text-xl sm:text-2xl text-white mb-3">What HORMOscope does</h2>
-            <p className="mb-3">HORMOscope has two tabs. Your Home tab is one long page: Home at the top, where you read your day, then Journal, where you log it, then Share your cycle at the bottom. The second tab is Profile, with your reminder settings, and the legal and privacy pages.</p>
+            <p className="mb-3">HORMOscope has three tabs. Your Home tab is one long page: Home at the top, where you read your day, then Journal, where you log it, then Share your cycle at the bottom. The middle tab is Gifts, with your wishlist and the Gift Catalog. The last tab is Profile, with your reminder settings, your phase colors, and the legal and privacy pages.</p>
             <p className="mb-3">Your daily reads come from your cycle and what you log, not from astrology.</p>
           </section>
           <section data-testid="guide-home">
@@ -36,7 +36,7 @@ export default function GuidePage() {
           <section data-testid="guide-journal">
             <h2 className="text-xl sm:text-2xl text-white mb-3">Journal</h2>
             <p className="mb-3">All logging lives in Journal. The calendar sits at the top. Its days wear their phase colors, with markers for period days, intimate days, and estimated fertile and ovulation days.</p>
-            <p className="mb-3">Tap any day to open it. That day holds all the daily questions: your mood and feelings, your energy, symptoms, cravings, sleep, your period collection method, supplements and vitamins, and your note. The note is your writing for that day.</p>
+            <p className="mb-3">Tap any day to open it. Your writing comes first: your note for that day, right under the day. Under it, one button, &ldquo;How do you feel today?&rdquo;, opens everything else in one place: your mood and feelings, your energy, symptoms, cravings, sleep, your period collection method, and supplements and vitamins. Every tap saves to that day.</p>
             <p className="mb-3">On any day you can add or remove your period and set its flow, mark intimacy, and use Reset period to set a new Day 1. You can change or delete anything on any day later.</p>
             <p className="mb-3">Under the calendar is your history: your past days by month and by year, and a chart of your cycles with your mood and energy trends.</p>
             <p className="mb-3">Fertile and ovulation days are estimates from the period dates you log. They are not measurements. HORMOscope is for awareness, not contraception.</p>
@@ -52,9 +52,13 @@ export default function GuidePage() {
               <li><strong>Sharing choices:</strong> you pick what your partner sees. Your journal and your intimacy log are always only yours: they are never shared, and there is no setting that changes that. You can also share your daily log and your note. Anything you leave off is never sent.</li>
             </ul>
           </section>
+          <section data-testid="guide-gifts">
+            <h2 className="text-xl sm:text-2xl text-white mb-3">Gifts</h2>
+            <p className="mb-3">Gifts holds your wishlist and the Gift Catalog, Angelita&apos;s picks on Amazon. Tap a heart to add a piece to your wishlist, tap a name to see it on Amazon. Your saved wishlist picks are yours, and they stay put until you take them off.</p>
+          </section>
           <section data-testid="guide-profile">
             <h2 className="text-xl sm:text-2xl text-white mb-3">Profile</h2>
-            <p className="mb-3">Profile holds your name, the conditions you live with (like PMDD, PCOS or endometriosis), and your account. You can sign out here, and delete your account and data here at any time.</p>
+            <p className="mb-3">Profile holds your name, the conditions you live with (like PMDD, PCOS or endometriosis), your phase colors, and your account. You can sign out here, and delete your account and data here at any time.</p>
             <p className="mb-3">Profile is also where the Founder&apos;s Note, this guide and the App Map live. What your partner can see is chosen in Share your cycle, not here.</p>
           </section>
           <section data-testid="guide-appmap">

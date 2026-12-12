@@ -911,6 +911,78 @@ export default function JournalPage({ embedded = false } = {}) {
           <span style={{ height: '1px', width: '52px', background: 'linear-gradient(90deg, rgba(201,184,240,0.5), transparent)' }} />
         </div>
 
+        {/* v69 (Angelita, Nov 27, 2026): journaling a day is
+            simpler now. The writing comes FIRST, right under the
+            day, one obvious place to write, and the quick log sits
+            below it. Nothing about the day changed, only the order:
+            write, then tap how you feel. */}
+        {/* The note: her writing for this day, saved as this day's
+            journal entry. There is no separate entry place. */}
+        <div className="relative rounded-2xl mb-10 overflow-hidden" style={{ border: '1px solid rgba(244,167,185,0.2)', background: 'linear-gradient(180deg, rgba(253,243,246,0.05) 0%, rgba(255,79,154,0.02) 100%)', boxShadow: '0 18px 40px rgba(0,0,0,0.35)', scrollMarginBottom: '7.5rem' }} data-testid="journal-note">
+          {/* Her life-stages progression artwork lives ONLY in the
+              note (Angelita, Oct 31, 2026: not in the saved panel).
+              v69 (Angelita, Nov 27, 2026): it sat behind the writing
+              at 15% opacity, too small and half covered, so it read
+              as off and wrong. It has its own band under the writing
+              now, full width, the whole picture, nothing over it,
+              and the words stay fully readable above it. */}
+
+          <div className="relative z-10 p-4">
+            <h2 className="text-lg text-white mb-1" style={POIRET}>Your note for this day</h2>
+            <p className="text-[11px] mb-3" style={{ ...POPPINS, color: '#CFC3CC' }} data-testid="journal-note-date">{fmtDayLong(selectedDate)}</p>
+            {/* v66 (Angelita, Nov 4, 2026): the note Title field is
+                removed at her order ("take off the title for the
+                journal"). Its pink underline was the stray pink line
+                she saw under her writing; it goes with the field.
+                Entries keep the automatic date title from
+                handleSaveNote's fallback. */}
+            {/* The writing window has a fixed height of its own
+                (Angelita, Oct 31, 2026: the Save button sat on top
+                of her writing). A long note scrolls INSIDE this
+                window; the box can never grow down over the Save
+                row below it, and the Save row can never sit on
+                the text. */}
+            <textarea
+              value={note} onChange={(e) => { setNote(e.target.value); if (noteError) setNoteError(false); if (noteSaved) setNoteSaved(false); }}
+              placeholder="Write whatever is on your mind..."
+              rows={7}
+              className="journal-handwriting w-full bg-transparent border-none resize-none outline-none placeholder-white/15 block"
+              style={{ fontFamily: SERIF, fontSize: '16px', lineHeight: '28px', color: WRITING_PINK, height: '196px', overflowY: 'auto' }}
+              data-testid="journal-note-input"
+            />
+            {/* Her progression picture, visible at last (v69):
+                the stages of a woman's life, whole and uncovered. */}
+            <img src="/images/life-stages-silhouettes.webp" alt="The stages of a woman's life, from girlhood to wise woman" className="w-full rounded-xl mt-4" style={{ height: 132, objectFit: 'contain', background: 'rgba(255,255,255,0.03)' }} data-testid="journal-life-stages" />
+          </div>
+          {noteError && (
+            <p className="relative z-10 px-4 pb-2 text-xs" style={{ ...POPPINS, color: '#ff8fa3' }} data-testid="journal-note-error">
+              That didn&apos;t save. Your words are still here. Give it a moment and tap Save again.
+            </p>
+          )}
+          {noteSaved && (
+            <p className="relative z-10 px-4 pb-2 text-xs" style={{ ...POPPINS, color: '#7FD9A8' }} role="status" data-testid="journal-note-saved">Saved to this day.</p>
+          )}
+          {/* The Save row is its own band: normal flow below the
+              writing window, an opaque background of its own, and
+              a divider above it, so the button never overlaps the
+              note text and the text never runs under the button. */}
+          {/* v66 (Angelita, Nov 4, 2026): the lock toggle and its
+              "mark this note intimate" helper text are removed at
+              her order ("take off the lock, we don't need it"), and
+              the save button now reads "Click here to save" in her
+              words. Notes save unmarked; the intimacy day log above
+              is a separate feature and is untouched. */}
+          <div className="relative z-10 flex gap-2 px-3 pt-3 pb-6 border-t border-white/10 items-center justify-end" style={{ background: 'rgba(16,10,24,0.92)' }}>
+            <button onClick={handleSaveNote} disabled={savingNote || !note.trim()}
+              className="px-6 py-2 rounded-full text-white text-xs font-medium disabled:opacity-40"
+              style={{ ...POPPINS, background: 'transparent', border: '1.5px solid #FF4F9A' }}
+              data-testid="journal-note-save">
+              {savingNote ? 'Saving...' : 'Click here to save'}
+            </button>
+          </div>
+        </div>
+
+
         {/* The day's questions: the full quick log set, filed to the
             selected day. The answers ARE this day's journal entry. */}
         <FloatingCarousel key={selectedDate} token={token} date={selectedDate} onLogged={refreshAll} />
@@ -980,67 +1052,6 @@ export default function JournalPage({ embedded = false } = {}) {
                 {intimacyMsg && <p className="text-xs mt-2" style={{ ...POPPINS, color: '#CFC3CC' }} role="status">{intimacyMsg}</p>}
               </div>
             )}
-          </div>
-        </div>
-
-        {/* The note: her writing for this day, saved as this day's
-            journal entry. There is no separate entry place. */}
-        <div className="relative rounded-2xl mb-10 overflow-hidden" style={{ border: '1px solid rgba(244,167,185,0.2)', background: 'linear-gradient(180deg, rgba(253,243,246,0.05) 0%, rgba(255,79,154,0.02) 100%)', boxShadow: '0 18px 40px rgba(0,0,0,0.35)', scrollMarginBottom: '7.5rem' }} data-testid="journal-note">
-          {/* Her life-stages progression artwork lives ONLY in the
-              note (Angelita, Oct 31, 2026: not in the saved panel),
-              sitting LOW in the card, in the lower stretch behind
-              the writing, clear of the heading, date and title line
-              at the top. Faint, so the words stay fully readable. */}
-          <img src="/images/life-stages-silhouettes.webp" alt="" aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 w-[72%] object-contain pointer-events-none" style={{ opacity: 0.15, top: '36%', bottom: 0, height: '64%' }} />
-          <div className="relative z-10 p-4">
-            <h2 className="text-lg text-white mb-1" style={POIRET}>Your note for this day</h2>
-            <p className="text-[11px] mb-3" style={{ ...POPPINS, color: '#CFC3CC' }} data-testid="journal-note-date">{fmtDayLong(selectedDate)}</p>
-            {/* v66 (Angelita, Nov 4, 2026): the note Title field is
-                removed at her order ("take off the title for the
-                journal"). Its pink underline was the stray pink line
-                she saw under her writing; it goes with the field.
-                Entries keep the automatic date title from
-                handleSaveNote's fallback. */}
-            {/* The writing window has a fixed height of its own
-                (Angelita, Oct 31, 2026: the Save button sat on top
-                of her writing). A long note scrolls INSIDE this
-                window; the box can never grow down over the Save
-                row below it, and the Save row can never sit on
-                the text. */}
-            <textarea
-              value={note} onChange={(e) => { setNote(e.target.value); if (noteError) setNoteError(false); if (noteSaved) setNoteSaved(false); }}
-              placeholder="Write whatever is on your mind..."
-              rows={7}
-              className="journal-handwriting w-full bg-transparent border-none resize-none outline-none placeholder-white/15 block"
-              style={{ fontFamily: SERIF, fontSize: '16px', lineHeight: '28px', color: WRITING_PINK, height: '196px', overflowY: 'auto' }}
-              data-testid="journal-note-input"
-            />
-          </div>
-          {noteError && (
-            <p className="relative z-10 px-4 pb-2 text-xs" style={{ ...POPPINS, color: '#ff8fa3' }} data-testid="journal-note-error">
-              That didn&apos;t save. Your words are still here. Give it a moment and tap Save again.
-            </p>
-          )}
-          {noteSaved && (
-            <p className="relative z-10 px-4 pb-2 text-xs" style={{ ...POPPINS, color: '#7FD9A8' }} role="status" data-testid="journal-note-saved">Saved to this day.</p>
-          )}
-          {/* The Save row is its own band: normal flow below the
-              writing window, an opaque background of its own, and
-              a divider above it, so the button never overlaps the
-              note text and the text never runs under the button. */}
-          {/* v66 (Angelita, Nov 4, 2026): the lock toggle and its
-              "mark this note intimate" helper text are removed at
-              her order ("take off the lock, we don't need it"), and
-              the save button now reads "Click here to save" in her
-              words. Notes save unmarked; the intimacy day log above
-              is a separate feature and is untouched. */}
-          <div className="relative z-10 flex gap-2 px-3 pt-3 pb-6 border-t border-white/10 items-center justify-end" style={{ background: 'rgba(16,10,24,0.92)' }}>
-            <button onClick={handleSaveNote} disabled={savingNote || !note.trim()}
-              className="px-6 py-2 rounded-full text-white text-xs font-medium disabled:opacity-40"
-              style={{ ...POPPINS, background: 'transparent', border: '1.5px solid #FF4F9A' }}
-              data-testid="journal-note-save">
-              {savingNote ? 'Saving...' : 'Click here to save'}
-            </button>
           </div>
         </div>
 
